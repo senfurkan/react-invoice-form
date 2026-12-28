@@ -5,4 +5,46 @@ export const en: Dictionary = {
   'app.title': 'Create invoice',
   'app.description': 'Enter and check your invoice details on a single screen.',
   'languageSwitcher.label': 'Language selection',
+  'validation.customerType.required': 'Select a customer type.',
+  'validation.customerType.invalid':
+    'Select either individual or corporate as the customer type.',
+  'validation.fullName.required': 'Enter the full name.',
+  'validation.fullName.tooLong':
+    'Shorten the full name to 100 characters or fewer.',
+  'validation.tckn.required': 'Enter the Turkish ID number (TCKN).',
+  'validation.tckn.format': 'Enter the Turkish ID number (TCKN) as 11 digits.',
+  'validation.tckn.checkDigit':
+    'This Turkish ID number (TCKN) is not valid. Check the digits.',
+  'validation.companyName.required': 'Enter the company name.',
+  'validation.companyName.tooLong':
+    'Shorten the company name to 100 characters or fewer.',
+  'validation.taxOffice.required': 'Enter the tax office.',
+  'validation.taxOffice.tooLong':
+    'Shorten the tax office to 100 characters or fewer.',
+  'validation.taxNumber.required': 'Enter the tax number.',
+  'validation.taxNumber.format': 'Enter the tax number as 10 digits.',
+  'validation.taxNumber.checkDigit':
+    'This tax number is not valid. Check the digits.',
+  'validation.invoiceNumber.required': 'Enter the invoice number.',
+  'validation.invoiceNumber.format':
+    'Enter 3 uppercase letters (A-Z) or digits, then 13 digits. Example: ABC2026000000001',
+  'validation.issueDate.required': 'Enter the issue date.',
+  'validation.issueDate.invalid': 'Enter a valid issue date.',
+  'validation.dueDate.required': 'Enter the due date.',
+  'validation.dueDate.invalid': 'Enter a valid due date.',
+  'validation.dueDate.beforeIssueDate':
+    'Choose a due date on or after the issue date.',
+  'validation.items.required': 'Add at least one item.',
+  'validation.description.required': 'Enter a description.',
+  'validation.description.tooLong':
+    'Shorten the description to 200 characters or fewer.',
+  'validation.quantity.required': 'Enter a quantity.',
+  'validation.quantity.invalid': 'Enter a whole number from 1 to 9999.',
+  'validation.unitPrice.required': 'Enter a unit price.',
+  'validation.unitPrice.invalid':
+    'Enter the price without thousands separators. Example: 1250.50',
+  'validation.unitPrice.outOfRange':
+    'The price must be between 0.01 TL and 1 million TL.',
+  'validation.vatRate.required': 'Select a VAT rate.',
+  'validation.vatRate.invalid': 'Select one of the listed VAT rates.',
 }
