@@ -15,5 +15,19 @@ export default defineConfig([
         projectService: true,
       },
     },
+    rules: {
+      // React Hook Form types row names as `items.${number}.quantity`.
+      '@typescript-eslint/restrict-template-expressions': [
+        'error',
+        {
+          allowNumber: true,
+          allowAny: false,
+          allowBoolean: false,
+          allowNever: false,
+          allowNullish: false,
+          allowRegExp: false,
+        },
+      ],
+    },
   },
 ])

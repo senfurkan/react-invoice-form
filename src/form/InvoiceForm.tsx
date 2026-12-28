@@ -11,6 +11,9 @@ import { CustomerSection } from './CustomerSection.tsx'
 import { defaultValues } from './defaultValues.ts'
 import { focusFirstInvalidField } from './focusFirstInvalidField.ts'
 import { InvoiceSection } from './InvoiceSection.tsx'
+import { InvoiceSummary } from './InvoiceSummary.tsx'
+import { ItemsSection } from './ItemsSection.tsx'
+import { keepFieldFocus } from './keepFieldFocus.ts'
 
 export function InvoiceForm() {
   const { t } = useI18n()
@@ -25,8 +28,7 @@ export function InvoiceForm() {
   function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
     const formElement = event.currentTarget
     const submit = form.handleSubmit(
-      // Not reachable yet: the items fields are not on the page, so the schema
-      // rejects every submit.
+      // A valid submit does nothing yet: there is no API to send the invoice to.
       () => undefined,
       (errors) => {
         focusFirstInvalidField(formElement, errors)
@@ -40,8 +42,11 @@ export function InvoiceForm() {
       <form noValidate onSubmit={handleSubmit} className="mt-8 space-y-8">
         <CustomerSection />
         <InvoiceSection />
+        <ItemsSection />
+        <InvoiceSummary />
         <button
           type="submit"
+          onMouseDown={keepFieldFocus}
           className="w-full rounded bg-blue-700 px-4 py-2 font-medium text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 sm:w-auto"
         >
           {t('form.submit')}

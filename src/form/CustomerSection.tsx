@@ -1,5 +1,5 @@
 import { useId } from 'react'
-import { useFormContext, useWatch, type FieldPath } from 'react-hook-form'
+import { useFormContext, useFormState, useWatch } from 'react-hook-form'
 import { TextField } from '../components/TextField.tsx'
 import type { TranslationKey } from '../i18n/tr.ts'
 import { useI18n } from '../i18n/useI18n.ts'
@@ -7,7 +7,7 @@ import type {
   InvoiceFormInput,
   InvoiceFormOutput,
 } from '../schema/invoiceFormSchema.ts'
-import { errorTranslationKey } from './errorTranslationKey.ts'
+import { useErrorText } from './useErrorText.ts'
 
 type CustomerType = InvoiceFormInput['customer']['type']
 
@@ -19,19 +19,14 @@ const CUSTOMER_TYPES: { value: CustomerType; labelKey: TranslationKey }[] = [
 export function CustomerSection() {
   const { t } = useI18n()
   const headingId = useId()
-  const { control, register, getFieldState, formState } = useFormContext<
+  const { control, register } = useFormContext<
     InvoiceFormInput,
     unknown,
     InvoiceFormOutput
   >()
+  const { errors } = useFormState({ control, name: 'customer' })
+  const errorText = useErrorText(errors)
   const customerType = useWatch({ control, name: 'customer.type' })
-
-  // `errors.customer` is a union, so the fields of one type cannot be read from
-  // it directly. `getFieldState` reads the error by field name instead.
-  function errorText(name: FieldPath<InvoiceFormInput>): string | undefined {
-    const key = errorTranslationKey(getFieldState(name, formState).error)
-    return key && t(key)
-  }
 
   // The keys stop React from reusing the input of one field for another when
   // the customer type changes.

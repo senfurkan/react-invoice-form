@@ -95,53 +95,65 @@ function hasCustomerType(customer: unknown): boolean {
   )
 }
 
+// The fields that decide the amounts of an item.
+const lineFields = {
+  quantity: requiredText('validation.quantity.required')
+    .pipe(
+      z.string().regex(/^\d+$/, {
+        error: errorKey('validation.quantity.invalid'),
+      }),
+    )
+    .transform(Number)
+    .refine((quantity) => quantity >= 1 && quantity <= MAX_QUANTITY, {
+      error: errorKey('validation.quantity.invalid'),
+    }),
+  unitPrice: requiredText('validation.unitPrice.required')
+    .transform((text, ctx) => {
+      const priceKurus = parsePriceToKurus(text)
+      if (priceKurus === null) {
+        ctx.addIssue(errorKey('validation.unitPrice.invalid'))
+        return z.NEVER
+      }
+      return priceKurus
+    })
+    .refine(
+      (priceKurus) =>
+        priceKurus >= MIN_UNIT_PRICE_KURUS &&
+        priceKurus <= MAX_UNIT_PRICE_KURUS,
+      { error: errorKey('validation.unitPrice.outOfRange') },
+    ),
+  vatRate: requiredValue('validation.vatRate.required').transform(
+    (text, ctx) => {
+      const vatRate = VAT_RATES.find((rate) => String(rate) === text)
+      if (vatRate === undefined) {
+        ctx.addIssue(errorKey('validation.vatRate.invalid'))
+        return z.NEVER
+      }
+      return vatRate
+    },
+  ),
+}
+
+// The form field holds a price as text; the output matches `InvoiceLine`.
+function renameUnitPrice<T extends { unitPrice: number }>({
+  unitPrice,
+  ...item
+}: T) {
+  return { ...item, unitPriceKurus: unitPrice }
+}
+
+/** The same rules as for an item of the form, but without the description. */
+export const invoiceLineSchema = z.object(lineFields).transform(renameUnitPrice)
+
 const itemSchema = z
   .object({
     description: requiredText('validation.description.required').max(
       MAX_DESCRIPTION_LENGTH,
       { error: errorKey('validation.description.tooLong') },
     ),
-    quantity: requiredText('validation.quantity.required')
-      .pipe(
-        z.string().regex(/^\d+$/, {
-          error: errorKey('validation.quantity.invalid'),
-        }),
-      )
-      .transform(Number)
-      .refine((quantity) => quantity >= 1 && quantity <= MAX_QUANTITY, {
-        error: errorKey('validation.quantity.invalid'),
-      }),
-    unitPrice: requiredText('validation.unitPrice.required')
-      .transform((text, ctx) => {
-        const priceKurus = parsePriceToKurus(text)
-        if (priceKurus === null) {
-          ctx.addIssue(errorKey('validation.unitPrice.invalid'))
-          return z.NEVER
-        }
-        return priceKurus
-      })
-      .refine(
-        (priceKurus) =>
-          priceKurus >= MIN_UNIT_PRICE_KURUS &&
-          priceKurus <= MAX_UNIT_PRICE_KURUS,
-        { error: errorKey('validation.unitPrice.outOfRange') },
-      ),
-    vatRate: requiredValue('validation.vatRate.required').transform(
-      (text, ctx) => {
-        const vatRate = VAT_RATES.find((rate) => String(rate) === text)
-        if (vatRate === undefined) {
-          ctx.addIssue(errorKey('validation.vatRate.invalid'))
-          return z.NEVER
-        }
-        return vatRate
-      },
-    ),
+    ...lineFields,
   })
-  // The form field holds a price as text; the output matches `InvoiceLine`.
-  .transform(({ unitPrice, ...item }) => ({
-    ...item,
-    unitPriceKurus: unitPrice,
-  }))
+  .transform(renameUnitPrice)
 
 const issueDateSchema = requiredDate(
   'validation.issueDate.required',

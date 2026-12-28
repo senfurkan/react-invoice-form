@@ -1,0 +1,110 @@
+import { useId, useState } from 'react'
+import {
+  get,
+  useFormContext,
+  useFormState,
+  type FieldPath,
+} from 'react-hook-form'
+import { VAT_RATES } from '../calculation/vatRate.ts'
+import { SelectField } from '../components/SelectField.tsx'
+import { TextField } from '../components/TextField.tsx'
+import { formatPercent } from '../i18n/formatPercent.ts'
+import { useI18n } from '../i18n/useI18n.ts'
+import type {
+  InvoiceFormInput,
+  InvoiceFormOutput,
+} from '../schema/invoiceFormSchema.ts'
+import { keepFieldFocus } from './keepFieldFocus.ts'
+import { useErrorText } from './useErrorText.ts'
+
+interface ItemRowProps {
+  index: number
+  /** Undefined when the row cannot be removed. */
+  onRemove: (() => void) | undefined
+}
+
+export function ItemRow({ index, onRemove }: ItemRowProps) {
+  const { locale, t } = useI18n()
+  const headingId = useId()
+  const removeButtonId = useId()
+  const { control, register } = useFormContext<
+    InvoiceFormInput,
+    unknown,
+    InvoiceFormOutput
+  >()
+
+  const { errors, touchedFields, submitCount } = useFormState({
+    control,
+    name: `items.${index}`,
+  })
+  const errorText = useErrorText(errors)
+  const [initialSubmitCount] = useState(submitCount)
+  const isSubmittedWithRow = submitCount > initialSubmitCount
+
+  // Adding or removing a row makes React Hook Form validate all rows, so there
+  // can be errors in fields that the user has not reached yet.
+  function reachedErrorText(
+    name: FieldPath<InvoiceFormInput>,
+  ): string | undefined {
+    const isTouched = get(touchedFields, name) === true
+    return isTouched || isSubmittedWithRow ? errorText(name) : undefined
+  }
+
+  return (
+    <div
+      role="group"
+      aria-labelledby={headingId}
+      className="space-y-4 rounded border border-gray-300 p-4"
+    >
+      <div className="flex items-center justify-between gap-4">
+        <h3 id={headingId} className="font-semibold">
+          {t('itemsSection.item')} {index + 1}
+        </h3>
+        {onRemove && (
+          // Named by its own text and the heading, for example "Remove Item 1".
+          <button
+            id={removeButtonId}
+            type="button"
+            aria-labelledby={`${removeButtonId} ${headingId}`}
+            onMouseDown={keepFieldFocus}
+            onClick={onRemove}
+            className="rounded px-3 py-1 text-red-700 underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+          >
+            {t('itemsSection.remove')}
+          </button>
+        )}
+      </div>
+      <TextField
+        label={t('itemsSection.description.label')}
+        error={reachedErrorText(`items.${index}.description`)}
+        {...register(`items.${index}.description`)}
+      />
+      <div className="grid gap-4 sm:grid-cols-3">
+        <TextField
+          label={t('itemsSection.quantity.label')}
+          error={reachedErrorText(`items.${index}.quantity`)}
+          inputMode="numeric"
+          autoComplete="off"
+          {...register(`items.${index}.quantity`)}
+        />
+        <TextField
+          label={t('itemsSection.unitPrice.label')}
+          hint={t('itemsSection.unitPrice.hint')}
+          error={reachedErrorText(`items.${index}.unitPrice`)}
+          inputMode="decimal"
+          autoComplete="off"
+          {...register(`items.${index}.unitPrice`)}
+        />
+        <SelectField
+          label={t('itemsSection.vatRate.label')}
+          error={reachedErrorText(`items.${index}.vatRate`)}
+          options={VAT_RATES.map((rate) => ({
+            value: String(rate),
+            label: formatPercent(locale, rate),
+          }))}
+          {...register(`items.${index}.vatRate`)}
+        />
+      </div>
+    </div>
+  )
+}

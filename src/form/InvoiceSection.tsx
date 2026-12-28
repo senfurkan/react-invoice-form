@@ -1,28 +1,29 @@
 import { useId } from 'react'
-import { useFormContext, type FieldError } from 'react-hook-form'
+import { useFormContext, useFormState } from 'react-hook-form'
 import { TextField } from '../components/TextField.tsx'
 import { useI18n } from '../i18n/useI18n.ts'
 import type {
   InvoiceFormInput,
   InvoiceFormOutput,
 } from '../schema/invoiceFormSchema.ts'
-import { errorTranslationKey } from './errorTranslationKey.ts'
+import { useErrorText } from './useErrorText.ts'
+
+const FIELD_NAMES = ['invoiceNumber', 'issueDate', 'dueDate'] as const
 
 export function InvoiceSection() {
   const { t } = useI18n()
   const headingId = useId()
-  const { register, trigger, formState } = useFormContext<
+  const { control, register, trigger } = useFormContext<
     InvoiceFormInput,
     unknown,
     InvoiceFormOutput
   >()
   // React Hook Form only tracks the state that is read during render.
-  const { errors, touchedFields, isSubmitted } = formState
-
-  function errorText(error: FieldError | undefined): string | undefined {
-    const key = errorTranslationKey(error)
-    return key && t(key)
-  }
+  const { errors, touchedFields, isSubmitted } = useFormState({
+    control,
+    name: FIELD_NAMES,
+  })
+  const errorText = useErrorText(errors)
 
   function revalidateDueDate() {
     // Do not show a due date error before the user has reached that field.
@@ -40,19 +41,19 @@ export function InvoiceSection() {
         <TextField
           label={t('invoiceSection.invoiceNumber.label')}
           hint={t('invoiceSection.invoiceNumber.hint')}
-          error={errorText(errors.invoiceNumber)}
+          error={errorText('invoiceNumber')}
           {...register('invoiceNumber')}
         />
         <TextField
           type="date"
           label={t('invoiceSection.issueDate.label')}
-          error={errorText(errors.issueDate)}
+          error={errorText('issueDate')}
           {...register('issueDate', { onChange: revalidateDueDate })}
         />
         <TextField
           type="date"
           label={t('invoiceSection.dueDate.label')}
-          error={errorText(errors.dueDate)}
+          error={errorText('dueDate')}
           {...register('dueDate')}
         />
       </div>
