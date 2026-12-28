@@ -5,6 +5,13 @@ export const en: Dictionary = {
   'app.title': 'Create invoice',
   'app.description': 'Enter and check your invoice details on a single screen.',
   'languageSwitcher.label': 'Language selection',
+  'form.submit': 'Create invoice',
+  'invoiceSection.title': 'Invoice details',
+  'invoiceSection.invoiceNumber.label': 'Invoice number',
+  'invoiceSection.invoiceNumber.hint': 'Example: ABC2026000000001',
+  'invoiceSection.issueDate.label': 'Issue date',
+  'invoiceSection.dueDate.label': 'Due date',
+  'validation.unknown': 'Check this field.',
   'validation.customerType.required': 'Select a customer type.',
   'validation.customerType.invalid':
     'Select either individual or corporate as the customer type.',

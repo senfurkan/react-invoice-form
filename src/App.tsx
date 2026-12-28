@@ -1,4 +1,5 @@
 import { LanguageSwitcher } from './components/LanguageSwitcher.tsx'
+import { InvoiceForm } from './form/InvoiceForm.tsx'
 import { useI18n } from './i18n/useI18n.ts'
 
 export function App() {
@@ -11,6 +12,7 @@ export function App() {
         <LanguageSwitcher />
       </div>
       <p className="mt-2">{t('app.description')}</p>
+      <InvoiceForm />
     </main>
   )
 }

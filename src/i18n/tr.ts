@@ -4,6 +4,13 @@ export const tr = {
   'app.description':
     'Fatura bilgilerini tek bir ekranda girin ve kontrol edin.',
   'languageSwitcher.label': 'Dil seçimi',
+  'form.submit': 'Faturayı oluştur',
+  'invoiceSection.title': 'Fatura bilgileri',
+  'invoiceSection.invoiceNumber.label': 'Fatura numarası',
+  'invoiceSection.invoiceNumber.hint': 'Örnek: ABC2026000000001',
+  'invoiceSection.issueDate.label': 'Fatura tarihi',
+  'invoiceSection.dueDate.label': 'Vade tarihi',
+  'validation.unknown': 'Bu alanı kontrol edin.',
   'validation.customerType.required': 'Müşteri tipini seçin.',
   'validation.customerType.invalid':
     'Müşteri tipi olarak bireysel veya kurumsal seçin.',
