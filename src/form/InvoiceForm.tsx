@@ -1,4 +1,5 @@
 import { zodResolver } from '@hookform/resolvers/zod'
+import type { SubmitEvent } from 'react'
 import { FormProvider, useForm } from 'react-hook-form'
 import { useI18n } from '../i18n/useI18n.ts'
 import {
@@ -6,7 +7,9 @@ import {
   type InvoiceFormInput,
   type InvoiceFormOutput,
 } from '../schema/invoiceFormSchema.ts'
+import { CustomerSection } from './CustomerSection.tsx'
 import { defaultValues } from './defaultValues.ts'
+import { focusFirstInvalidField } from './focusFirstInvalidField.ts'
 import { InvoiceSection } from './InvoiceSection.tsx'
 
 export function InvoiceForm() {
@@ -15,21 +18,27 @@ export function InvoiceForm() {
     resolver: zodResolver(invoiceFormSchema),
     defaultValues,
     mode: 'onTouched',
+    // `focusFirstInvalidField` does this in the order of the page instead.
+    shouldFocusError: false,
   })
 
-  // Not reachable yet: the customer and items fields are not on the page, so
-  // the schema rejects every submit.
-  const submit = form.handleSubmit(() => undefined)
+  function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
+    const formElement = event.currentTarget
+    const submit = form.handleSubmit(
+      // Not reachable yet: the items fields are not on the page, so the schema
+      // rejects every submit.
+      () => undefined,
+      (errors) => {
+        focusFirstInvalidField(formElement, errors)
+      },
+    )
+    void submit(event)
+  }
 
   return (
     <FormProvider {...form}>
-      <form
-        noValidate
-        onSubmit={(event) => {
-          void submit(event)
-        }}
-        className="mt-8 space-y-8"
-      >
+      <form noValidate onSubmit={handleSubmit} className="mt-8 space-y-8">
+        <CustomerSection />
         <InvoiceSection />
         <button
           type="submit"

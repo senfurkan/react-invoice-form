@@ -31,8 +31,6 @@ export function InvoiceSection() {
     }
   }
 
-  // On submit, React Hook Form focuses the first invalid field in the order of
-  // the `register` calls, so keep them in the same order as on the screen.
   return (
     <section aria-labelledby={headingId}>
       <h2 id={headingId} className="text-lg font-semibold">
