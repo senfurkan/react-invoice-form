@@ -5,6 +5,18 @@ export const tr = {
     'Fatura bilgilerini tek bir ekranda girin ve kontrol edin.',
   'languageSwitcher.label': 'Dil seçimi',
   'form.submit': 'Faturayı oluştur',
+  'form.submitting': 'Gönderiliyor…',
+  'form.submitFailed':
+    'Fatura gönderilemedi. Bağlantınızı kontrol edip tekrar deneyin.',
+  'form.success.title': 'Fatura oluşturuldu',
+  'form.success.invoiceNumber': 'Fatura numarası',
+  'form.success.grandTotal': 'Genel toplam',
+  'demo.title': 'Deneme araçları',
+  'demo.description':
+    'Bu düğmeler formu örnek verilerle doldurur; doğrulama ve sunucu hatalarının nasıl göründüğünü denemenizi sağlar.',
+  'demo.fillInvalid': 'Hatalı veriyle doldur',
+  'demo.triggerServerError': 'Sunucu hatası oluştur',
+  'demo.reset': 'Sıfırla',
   'customerSection.title': 'Müşteri bilgileri',
   'customerSection.type.label': 'Müşteri tipi',
   'customerSection.type.individual': 'Bireysel',
@@ -76,6 +88,8 @@ export const tr = {
     'Fiyat 0,01 TL ile 1 milyon TL arasında olmalı.',
   'validation.vatRate.required': 'KDV oranını seçin.',
   'validation.vatRate.invalid': 'Listedeki KDV oranlarından birini seçin.',
+  'server.invoiceNumber.alreadyUsed':
+    'Bu fatura numarası zaten kullanılmış. Farklı bir numara girin.',
 }
 
 export type TranslationKey = keyof typeof tr

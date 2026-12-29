@@ -1,8 +1,13 @@
+import type { InvoiceApi } from './api/invoiceApi.ts'
 import { LanguageSwitcher } from './components/LanguageSwitcher.tsx'
 import { InvoiceForm } from './form/InvoiceForm.tsx'
 import { useI18n } from './i18n/useI18n.ts'
 
-export function App() {
+interface AppProps {
+  invoiceApi: InvoiceApi
+}
+
+export function App({ invoiceApi }: AppProps) {
   const { t } = useI18n()
 
   return (
@@ -12,7 +17,7 @@ export function App() {
         <LanguageSwitcher />
       </div>
       <p className="mt-2">{t('app.description')}</p>
-      <InvoiceForm />
+      <InvoiceForm api={invoiceApi} />
     </main>
   )
 }

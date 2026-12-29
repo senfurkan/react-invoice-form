@@ -6,6 +6,18 @@ export const en: Dictionary = {
   'app.description': 'Enter and check your invoice details on a single screen.',
   'languageSwitcher.label': 'Language selection',
   'form.submit': 'Create invoice',
+  'form.submitting': 'Sending…',
+  'form.submitFailed':
+    'The invoice could not be sent. Check your connection and try again.',
+  'form.success.title': 'Invoice created',
+  'form.success.invoiceNumber': 'Invoice number',
+  'form.success.grandTotal': 'Grand total',
+  'demo.title': 'Demo tools',
+  'demo.description':
+    'These buttons fill the form with sample data so you can see how validation and server errors appear.',
+  'demo.fillInvalid': 'Fill with invalid data',
+  'demo.triggerServerError': 'Trigger a server error',
+  'demo.reset': 'Reset',
   'customerSection.title': 'Customer details',
   'customerSection.type.label': 'Customer type',
   'customerSection.type.individual': 'Individual',
@@ -80,4 +92,6 @@ export const en: Dictionary = {
     'The price must be between 0.01 TL and 1 million TL.',
   'validation.vatRate.required': 'Select a VAT rate.',
   'validation.vatRate.invalid': 'Select one of the listed VAT rates.',
+  'server.invoiceNumber.alreadyUsed':
+    'This invoice number is already used. Enter a different one.',
 }

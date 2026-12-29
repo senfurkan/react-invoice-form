@@ -1,7 +1,9 @@
 import { zodResolver } from '@hookform/resolvers/zod'
-import type { SubmitEvent } from 'react'
+import { useEffect, useRef, useState, type SubmitEvent } from 'react'
 import { FormProvider, useForm } from 'react-hook-form'
-import { useI18n } from '../i18n/useI18n.ts'
+import type { InvoiceApi, SubmitInvoiceResult } from '../api/invoiceApi.ts'
+import { calculateInvoiceTotals } from '../calculation/totals.ts'
+import { DemoActions } from '../demo/DemoActions.tsx'
 import {
   invoiceFormSchema,
   type InvoiceFormInput,
@@ -13,10 +15,34 @@ import { focusFirstInvalidField } from './focusFirstInvalidField.ts'
 import { InvoiceSection } from './InvoiceSection.tsx'
 import { InvoiceSummary } from './InvoiceSummary.tsx'
 import { ItemsSection } from './ItemsSection.tsx'
-import { keepFieldFocus } from './keepFieldFocus.ts'
+import { SubmitButton } from './SubmitButton.tsx'
+import {
+  SubmitFailure,
+  SubmitSuccess,
+  type SubmitStatus,
+} from './SubmitStatus.tsx'
 
-export function InvoiceForm() {
-  const { t } = useI18n()
+/** What happened to a valid invoice that was sent to the API. */
+type SendOutcome =
+  | {
+      kind: 'answered'
+      invoice: InvoiceFormOutput
+      result: SubmitInvoiceResult
+    }
+  | { kind: 'unreachable' }
+
+function blurFocusedField(formElement: HTMLFormElement): void {
+  const focused = document.activeElement
+  if (focused instanceof HTMLElement && formElement.contains(focused)) {
+    focused.blur()
+  }
+}
+
+interface InvoiceFormProps {
+  api: InvoiceApi
+}
+
+export function InvoiceForm({ api }: InvoiceFormProps) {
   const form = useForm<InvoiceFormInput, unknown, InvoiceFormOutput>({
     resolver: zodResolver(invoiceFormSchema),
     defaultValues,
@@ -24,33 +50,125 @@ export function InvoiceForm() {
     // `focusFirstInvalidField` does this in the order of the page instead.
     shouldFocusError: false,
   })
+  const formRef = useRef<HTMLFormElement>(null)
+  // React Hook Form starts a new submit for every submit event, even while one
+  // is pending. A ref changes at once, before React renders again.
+  const isPendingRef = useRef(false)
+  const [status, setStatus] = useState<SubmitStatus>({ kind: 'idle' })
+  // Incremented to submit the form once the new values have been rendered.
+  const [demoSubmitRequest, setDemoSubmitRequest] = useState(0)
+
+  useEffect(() => {
+    if (demoSubmitRequest > 0) {
+      formRef.current?.requestSubmit()
+    }
+  }, [demoSubmitRequest])
+
+  async function send(invoice: InvoiceFormOutput): Promise<SendOutcome> {
+    try {
+      return {
+        kind: 'answered',
+        invoice,
+        result: await api.submitInvoice(invoice),
+      }
+    } catch {
+      return { kind: 'unreachable' }
+    }
+  }
+
+  async function submit(formElement: HTMLFormElement, event: SubmitEvent) {
+    isPendingRef.current = true
+    setStatus({ kind: 'idle' })
+    try {
+      // `handleSubmit` passes only the output of the schema, never the raw
+      // values of the fields.
+      const outcome = await form.handleSubmit(send, (errors) => {
+        focusFirstInvalidField(formElement, errors)
+      })(event)
+      // Handled after `handleSubmit` has finished, so that it cannot overwrite
+      // the error or the reset with its own final state. Undefined when the
+      // values are not valid.
+      if (outcome === undefined) {
+        return
+      }
+      if (outcome.kind === 'unreachable') {
+        // All values stay, so that the user can submit again.
+        setStatus({ kind: 'failed' })
+        return
+      }
+      const { invoice, result } = outcome
+      if (result.ok) {
+        setStatus({
+          kind: 'succeeded',
+          invoiceNumber: invoice.invoiceNumber,
+          grandTotalKurus: calculateInvoiceTotals(invoice.items)
+            .grandTotalKurus,
+        })
+        // A mouse click on submit leaves the focus in a field. If that field
+        // lost the focus after the reset, it would be validated while empty
+        // and show an error. React Hook Form ignores the validation of a blur
+        // that happens before a reset.
+        blurFocusedField(formElement)
+        form.reset(defaultValues)
+      } else {
+        // The other values stay. The resolver removes this error as soon as
+        // the field changes, because the form validates again on change after
+        // a submit.
+        form.setError(
+          result.field,
+          { type: 'server', message: result.errorKey },
+          { shouldFocus: true },
+        )
+      }
+    } finally {
+      isPendingRef.current = false
+    }
+  }
 
   function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
-    const formElement = event.currentTarget
-    const submit = form.handleSubmit(
-      // A valid submit does nothing yet: there is no API to send the invoice to.
-      () => undefined,
-      (errors) => {
-        focusFirstInvalidField(formElement, errors)
-      },
-    )
-    void submit(event)
+    if (isPendingRef.current) {
+      event.preventDefault()
+      return
+    }
+    void submit(event.currentTarget, event)
+  }
+
+  function fillAndSubmit(values: InvoiceFormInput) {
+    if (isPendingRef.current) {
+      return
+    }
+    setStatus({ kind: 'idle' })
+    // The default values stay, for "Reset" and for the reset after a success.
+    form.reset(values, { keepDefaultValues: true })
+    setDemoSubmitRequest((count) => count + 1)
+  }
+
+  function resetAll() {
+    if (isPendingRef.current) {
+      return
+    }
+    setStatus({ kind: 'idle' })
+    form.reset(defaultValues)
   }
 
   return (
     <FormProvider {...form}>
-      <form noValidate onSubmit={handleSubmit} className="mt-8 space-y-8">
+      <DemoActions onFillAndSubmit={fillAndSubmit} onReset={resetAll} />
+      <form
+        ref={formRef}
+        noValidate
+        onSubmit={handleSubmit}
+        className="mt-8 space-y-8"
+      >
         <CustomerSection />
         <InvoiceSection />
         <ItemsSection />
         <InvoiceSummary />
-        <button
-          type="submit"
-          onMouseDown={keepFieldFocus}
-          className="w-full rounded bg-blue-700 px-4 py-2 font-medium text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 sm:w-auto"
-        >
-          {t('form.submit')}
-        </button>
+        <div className="space-y-4">
+          <SubmitButton />
+          {status.kind === 'failed' && <SubmitFailure />}
+          {status.kind === 'succeeded' && <SubmitSuccess {...status} />}
+        </div>
       </form>
     </FormProvider>
   )
