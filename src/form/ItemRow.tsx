@@ -6,6 +6,7 @@ import {
   type FieldPath,
 } from 'react-hook-form'
 import { VAT_RATES } from '../calculation/vatRate.ts'
+import { FIELD_ROW_CLASS_NAME } from '../components/Field.tsx'
 import { SelectField } from '../components/SelectField.tsx'
 import { TextField } from '../components/TextField.tsx'
 import { formatPercent } from '../i18n/formatPercent.ts'
@@ -50,13 +51,11 @@ export function ItemRow({ index, onRemove }: ItemRowProps) {
     return isTouched || isSubmittedWithRow ? errorText(name) : undefined
   }
 
+  // Wide: description, quantity, unit price and VAT rate in one line, with
+  // the description the widest. Medium: the description gets its own line.
   return (
-    <div
-      role="group"
-      aria-labelledby={headingId}
-      className="space-y-4 rounded border border-gray-300 p-4"
-    >
-      <div className="flex items-center justify-between gap-4">
+    <div role="group" aria-labelledby={headingId} className="py-5">
+      <div className="flex min-h-10 items-center justify-between gap-4">
         <h3 id={headingId} className="font-semibold">
           {t('itemsSection.item')} {index + 1}
         </h3>
@@ -68,18 +67,20 @@ export function ItemRow({ index, onRemove }: ItemRowProps) {
             aria-labelledby={`${removeButtonId} ${headingId}`}
             onMouseDown={keepFieldFocus}
             onClick={onRemove}
-            className="rounded px-3 py-1 text-red-700 underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+            className="button-secondary focus-ring color-transition"
           >
             {t('itemsSection.remove')}
           </button>
         )}
       </div>
-      <TextField
-        label={t('itemsSection.description.label')}
-        error={reachedErrorText(`items.${index}.description`)}
-        {...register(`items.${index}.description`)}
-      />
-      <div className="grid gap-4 sm:grid-cols-3">
+      <div
+        className={`mt-3 ${FIELD_ROW_CLASS_NAME} gap-x-3 @sm:grid-cols-3 @sm:[&>:first-child]:col-span-3 @xl:grid-cols-[minmax(12rem,2fr)_minmax(5.5rem,1fr)_minmax(8rem,1.2fr)_minmax(7rem,1fr)] @xl:[&>:first-child]:col-span-1`}
+      >
+        <TextField
+          label={t('itemsSection.description.label')}
+          error={reachedErrorText(`items.${index}.description`)}
+          {...register(`items.${index}.description`)}
+        />
         <TextField
           label={t('itemsSection.quantity.label')}
           error={reachedErrorText(`items.${index}.quantity`)}

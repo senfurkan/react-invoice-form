@@ -154,17 +154,22 @@ export function InvoiceForm({ api }: InvoiceFormProps) {
   return (
     <FormProvider {...form}>
       <DemoActions onFillAndSubmit={fillAndSubmit} onReset={resetAll} />
+      {/* From 1024 px: the sections on the left, and on the right one card
+          that stays visible while scrolling. The DOM order is the visual and
+          the keyboard order in both layouts. */}
       <form
         ref={formRef}
         noValidate
         onSubmit={handleSubmit}
-        className="mt-8 space-y-8"
+        className="mt-6 grid items-start gap-4 sm:gap-6 lg:grid-cols-[minmax(0,1fr)_21rem]"
       >
-        <CustomerSection />
-        <InvoiceSection />
-        <ItemsSection />
-        <InvoiceSummary />
-        <div className="space-y-4">
+        <div className="min-w-0 space-y-4 sm:space-y-6">
+          <CustomerSection />
+          <InvoiceSection />
+          <ItemsSection />
+        </div>
+        <div className="card space-y-5 p-4 sm:p-6 lg:sticky lg:top-6">
+          <InvoiceSummary />
           <SubmitButton />
           {status.kind === 'failed' && <SubmitFailure />}
           {status.kind === 'succeeded' && <SubmitSuccess {...status} />}

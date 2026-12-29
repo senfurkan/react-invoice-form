@@ -72,7 +72,7 @@ export const en: Dictionary = {
     'This tax number is not valid. Check the digits.',
   'validation.invoiceNumber.required': 'Enter the invoice number.',
   'validation.invoiceNumber.format':
-    'Enter 3 uppercase letters (A-Z) or digits, then 13 digits. Example: ABC2026000000001',
+    'Enter 3 uppercase letters (A-Z) or digits, then 13 digits.',
   'validation.issueDate.required': 'Enter the issue date.',
   'validation.issueDate.invalid': 'Enter a valid issue date.',
   'validation.dueDate.required': 'Enter the due date.',
@@ -87,7 +87,7 @@ export const en: Dictionary = {
   'validation.quantity.invalid': 'Enter a whole number from 1 to 9999.',
   'validation.unitPrice.required': 'Enter a unit price.',
   'validation.unitPrice.invalid':
-    'Enter the price without thousands separators. Example: 1250.50',
+    'Enter the price without thousands separators.',
   'validation.unitPrice.outOfRange':
     'The price must be between 0.01 TL and 1 million TL.',
   'validation.vatRate.required': 'Select a VAT rate.',

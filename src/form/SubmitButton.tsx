@@ -18,13 +18,14 @@ export function SubmitButton() {
   const { isSubmitting } = useFormState({ control })
 
   // Not `disabled`: a disabled button would lose the keyboard focus. The form
-  // ignores a submit while another one is pending.
+  // ignores a submit while another one is pending. The changed text shows the
+  // pending state; a lower opacity would reduce the text contrast.
   return (
     <button
       type="submit"
       aria-disabled={isSubmitting || undefined}
       onMouseDown={keepFieldFocus}
-      className="w-full rounded bg-blue-700 px-4 py-2 font-medium text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 aria-disabled:cursor-wait aria-disabled:opacity-70 sm:w-auto"
+      className="focus-ring color-transition flex min-h-11 w-full items-center justify-center rounded-md bg-accent px-4 font-semibold text-white hover:bg-accent-hover aria-disabled:cursor-wait"
     >
       {isSubmitting ? t('form.submitting') : t('form.submit')}
     </button>

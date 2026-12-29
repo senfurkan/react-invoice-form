@@ -11,12 +11,16 @@ export function App({ invoiceApi }: AppProps) {
   const { t } = useI18n()
 
   return (
-    <main className="mx-auto max-w-3xl p-6">
+    <main className="mx-auto max-w-6xl px-4 py-6 sm:px-6 lg:py-10">
       <div className="flex items-start justify-between gap-4">
-        <h1 className="text-2xl font-semibold">{t('app.title')}</h1>
+        <div className="min-w-0">
+          <h1 className="text-2xl font-semibold tracking-tight">
+            {t('app.title')}
+          </h1>
+          <p className="mt-1 text-ink-muted">{t('app.description')}</p>
+        </div>
         <LanguageSwitcher />
       </div>
-      <p className="mt-2">{t('app.description')}</p>
       <InvoiceForm api={invoiceApi} />
     </main>
   )

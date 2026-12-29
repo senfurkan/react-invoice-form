@@ -69,7 +69,7 @@ export const tr = {
     'Vergi numarası geçerli değil. Rakamları kontrol edin.',
   'validation.invoiceNumber.required': 'Fatura numarasını girin.',
   'validation.invoiceNumber.format':
-    '3 büyük harf (A-Z) veya rakam, ardından 13 rakam girin. Örnek: ABC2026000000001',
+    '3 büyük harf (A-Z) veya rakam, ardından 13 rakam girin.',
   'validation.issueDate.required': 'Fatura tarihini girin.',
   'validation.issueDate.invalid': 'Geçerli bir fatura tarihi girin.',
   'validation.dueDate.required': 'Vade tarihini girin.',
@@ -82,8 +82,7 @@ export const tr = {
   'validation.quantity.required': 'Adet girin.',
   'validation.quantity.invalid': '1 ile 9999 arasında bir tam sayı girin.',
   'validation.unitPrice.required': 'Birim fiyat girin.',
-  'validation.unitPrice.invalid':
-    'Fiyatı binlik ayırıcı olmadan girin. Örnek: 1250,50',
+  'validation.unitPrice.invalid': 'Fiyatı binlik ayırıcı olmadan girin.',
   'validation.unitPrice.outOfRange':
     'Fiyat 0,01 TL ile 1 milyon TL arasında olmalı.',
   'validation.vatRate.required': 'KDV oranını seçin.',

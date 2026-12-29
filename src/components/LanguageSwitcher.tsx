@@ -14,7 +14,7 @@ export function LanguageSwitcher() {
     <div
       role="group"
       aria-label={t('languageSwitcher.label')}
-      className="flex gap-1"
+      className="flex shrink-0 gap-1"
     >
       {SUPPORTED_LOCALES.map((option) => {
         const { code, name } = LANGUAGES[option]
@@ -28,7 +28,7 @@ export function LanguageSwitcher() {
             onClick={() => {
               setLocale(option)
             }}
-            className="rounded px-3 py-1 underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 aria-pressed:font-bold aria-pressed:underline"
+            className="focus-ring color-transition h-10 min-w-11 rounded-md border border-transparent px-3 text-sm font-medium text-ink-muted hover:text-ink aria-pressed:border-accent aria-pressed:bg-accent-subtle aria-pressed:font-semibold aria-pressed:text-accent"
           >
             {code}
           </button>

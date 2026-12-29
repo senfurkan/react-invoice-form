@@ -1,5 +1,6 @@
 import { useId } from 'react'
 import { useFormContext, useFormState } from 'react-hook-form'
+import { FIELD_ROW_CLASS_NAME } from '../components/Field.tsx'
 import { TextField } from '../components/TextField.tsx'
 import { useI18n } from '../i18n/useI18n.ts'
 import type {
@@ -33,11 +34,15 @@ export function InvoiceSection() {
   }
 
   return (
-    <section aria-labelledby={headingId}>
+    <section aria-labelledby={headingId} className="@container card p-4 sm:p-6">
       <h2 id={headingId} className="text-lg font-semibold">
         {t('invoiceSection.title')}
       </h2>
-      <div className="mt-4 space-y-4">
+      {/* The invoice number is alone in its row, with the width of one column.
+          The two dates share the next row. */}
+      <div
+        className={`mt-5 ${FIELD_ROW_CLASS_NAME} @lg:grid-cols-2 @lg:[&>:nth-child(2)]:col-start-1`}
+      >
         <TextField
           label={t('invoiceSection.invoiceNumber.label')}
           hint={t('invoiceSection.invoiceNumber.hint')}

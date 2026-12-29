@@ -29,11 +29,11 @@ export function ItemsSection() {
   }
 
   return (
-    <section aria-labelledby={headingId}>
+    <section aria-labelledby={headingId} className="@container card p-4 sm:p-6">
       <h2 id={headingId} className="text-lg font-semibold">
         {t('itemsSection.title')}
       </h2>
-      <div className="mt-4 space-y-4">
+      <div className="mt-1 divide-y divide-line">
         {fields.map((field, index) => (
           <ItemRow
             key={field.id}
@@ -47,6 +47,8 @@ export function ItemsSection() {
             }
           />
         ))}
+      </div>
+      <div className="border-t border-line pt-4">
         <button
           ref={addButtonRef}
           type="button"
@@ -54,8 +56,19 @@ export function ItemsSection() {
           onClick={() => {
             append(emptyItem)
           }}
-          className="w-full rounded border border-blue-700 px-4 py-2 font-medium text-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 sm:w-auto"
+          className="button-secondary focus-ring color-transition w-full gap-2 @sm:w-auto"
         >
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 16 16"
+            className="size-4 text-ink-muted"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.75"
+            strokeLinecap="round"
+          >
+            <path d="M8 3v10M3 8h10" />
+          </svg>
           {t('itemsSection.add')}
         </button>
       </div>

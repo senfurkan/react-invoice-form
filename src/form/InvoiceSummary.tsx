@@ -8,6 +8,7 @@ import type {
   InvoiceFormOutput,
 } from '../schema/invoiceFormSchema.ts'
 import { toInvoiceLine } from '../schema/toInvoiceLine.ts'
+import { hasIncompleteItems } from './hasIncompleteItems.ts'
 
 export function InvoiceSummary() {
   const { locale, t } = useI18n()
@@ -29,22 +30,28 @@ export function InvoiceSummary() {
       <h2 id={headingId} className="text-lg font-semibold">
         {t('summary.title')}
       </h2>
-      <dl className="mt-4 space-y-2">
+      <dl className="mt-4 space-y-2 text-ink-muted">
         <div className="flex flex-wrap justify-between gap-x-4">
           <dt>{t('summary.subtotal')}</dt>
-          <dd>{formatMoney(locale, totals.subtotalKurus)}</dd>
+          <dd className="ml-auto text-right text-ink tabular-nums">
+            {formatMoney(locale, totals.subtotalKurus)}
+          </dd>
         </div>
         <div className="flex flex-wrap justify-between gap-x-4">
           <dt>{t('summary.vat')}</dt>
-          <dd>{formatMoney(locale, totals.totalVatKurus)}</dd>
+          <dd className="ml-auto text-right text-ink tabular-nums">
+            {formatMoney(locale, totals.totalVatKurus)}
+          </dd>
         </div>
-        <div className="flex flex-wrap justify-between gap-x-4 border-t border-gray-300 pt-2 text-xl font-bold">
-          <dt>{t('summary.grandTotal')}</dt>
-          <dd>{formatMoney(locale, totals.grandTotalKurus)}</dd>
+        <div className="flex flex-wrap items-baseline justify-between gap-x-4 border-t border-line pt-3 text-ink">
+          <dt className="font-semibold">{t('summary.grandTotal')}</dt>
+          <dd className="ml-auto text-right text-xl font-semibold tabular-nums">
+            {formatMoney(locale, totals.grandTotalKurus)}
+          </dd>
         </div>
       </dl>
-      {lines.length < items.length && (
-        <p className="mt-2 text-sm text-gray-600">
+      {hasIncompleteItems(items) && (
+        <p className="mt-3 text-sm text-ink-muted">
           {t('summary.incompleteItems')}
         </p>
       )}

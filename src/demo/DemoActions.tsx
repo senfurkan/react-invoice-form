@@ -13,8 +13,7 @@ interface DemoActionsProps {
   onReset: () => void
 }
 
-const BUTTON_CLASS_NAME =
-  'rounded border border-gray-500 bg-white px-3 py-2 text-sm font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 aria-disabled:cursor-wait aria-disabled:opacity-70'
+const BUTTON_CLASS_NAME = 'button-secondary focus-ring color-transition'
 
 /** Buttons that show the behavior of the form. They are not part of it. */
 export function DemoActions({ onFillAndSubmit, onReset }: DemoActionsProps) {
@@ -36,15 +35,17 @@ export function DemoActions({ onFillAndSubmit, onReset }: DemoActionsProps) {
       role="group"
       aria-labelledby={titleId}
       aria-describedby={descriptionId}
-      className="mt-6 rounded border border-dashed border-gray-500 bg-gray-50 p-4"
+      className="mt-6 flex flex-col gap-3 rounded-lg border border-dashed border-control px-4 py-3 lg:flex-row lg:items-center lg:justify-between lg:gap-6"
     >
-      <h2 id={titleId} className="font-semibold">
-        {t('demo.title')}
-      </h2>
-      <p id={descriptionId} className="mt-1 text-sm text-gray-700">
-        {t('demo.description')}
-      </p>
-      <div className="mt-3 flex flex-wrap gap-2">
+      <div className="min-w-0">
+        <h2 id={titleId} className="text-sm font-semibold">
+          {t('demo.title')}
+        </h2>
+        <p id={descriptionId} className="mt-0.5 text-sm text-ink-muted">
+          {t('demo.description')}
+        </p>
+      </div>
+      <div className="flex shrink-0 flex-wrap gap-2">
         <button
           type="button"
           aria-disabled={ariaDisabled}
