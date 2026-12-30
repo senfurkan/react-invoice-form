@@ -26,7 +26,7 @@ A tour of about 60 seconds. The app opens in Turkish, so press **EN** first.
 
 ### Run it locally
 
-You need Node 22 (see [`.nvmrc`](.nvmrc)).
+You need Node 22.13 or later in the 22.x line, Node 24, or Node 26 and later. CI uses Node 22 (see [`.nvmrc`](.nvmrc)).
 
 ```sh
 npm install && npm run dev
