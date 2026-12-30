@@ -6,8 +6,8 @@ const isCI = Boolean(process.env.CI)
 const PORT = 4173
 
 // The only place that knows where the app is served. The trailing slash lets
-// `page.goto('./')` resolve to the app, also when it moves to a sub-path.
-const BASE_URL = `http://localhost:${PORT}/`
+// `page.goto('./')` resolve to the app under its sub-path.
+const BASE_URL = `http://localhost:${PORT}/react-invoice-form/`
 
 export default defineConfig({
   testDir: './e2e',
