@@ -13,8 +13,8 @@ export function SubmitButton() {
     unknown,
     InvoiceFormOutput
   >()
-  // Subscribed here, so that the whole form does not render again when a
-  // submit starts and ends.
+  // This button needs the pending state, so it subscribes here. The form
+  // component does not read form state during render.
   const { isSubmitting } = useFormState({ control })
 
   // Not `disabled`: a disabled button would lose the keyboard focus. The form

@@ -34,8 +34,8 @@ export function calculateInvoiceTotals(
 ): InvoiceTotals {
   let subtotalKurus = 0
   let totalVatKurus = 0
-  // VAT is rounded for each line and then added up, so that the total always
-  // matches the sum of the VAT amounts shown on the lines.
+  // VAT is rounded for each line and then added up, so that the total VAT is
+  // always the sum of the VAT amounts of the single lines.
   for (const line of lines) {
     const { netKurus, vatKurus } = calculateLineTotals(line)
     subtotalKurus += netKurus
